@@ -44,7 +44,7 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 <section class="view active" id="matrix">
 <style>
 #pausa{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#f3fbf9,#d9eff1);margin-bottom:20px;padding:20px clamp(16px,3vw,36px);color:#164960}
-#pausa svg{position:absolute;right:0;bottom:0;height:100%;max-width:45%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 65%)}
+#pausa svg{max-height:240px;position:absolute;right:0;bottom:0;height:100%;max-width:45%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 65%)}
 #pausa .barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #pausa h2{font-size:17px;margin:0 12px 0 0}
 #pausa button,#pausa input{background:#ffffffdb;color:#164960;border:1px solid #bddad9;width:auto;border-radius:10px;padding:5px 9px;min-height:36px;font-size:14px}
@@ -53,6 +53,23 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 #pausa summary{cursor:pointer;color:#08665d;font-weight:700;width:fit-content}
 #pausa details div{margin-top:8px;max-width:65%}
 @media(max-width:850px){#pausa svg{opacity:.17}#pausa p,#pausa details div{max-width:100%}#pausa h2{width:100%}#pausa .barra{gap:4px}#pausa button,#pausa input{padding:4px}}
+#proposito{display:block;margin-top:12px;font-weight:700;color:#116d68}
+#cierre{margin-top:10px}
+#pausa #cierre summary{background:#f5fcfbeb;border-radius:12px;padding:8px 12px}
+.diario{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
+.diario article{background:#fff;border-radius:15px;padding:16px;min-width:0}
+.diario h3{margin:0 0 12px;font-size:16px}
+.diario small,.diario output{display:block;margin:8px 0;color:#486272}
+.diario textarea{display:block;width:100%;margin-bottom:8px;padding:10px;resize:vertical;font:inherit}
+#caras{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:18px}
+#pausa #caras button{padding:8px 0;font-size:12px;line-height:1.2}
+#caras span{display:block;font-size:26px;margin-bottom:5px}
+#pausa #caras button[aria-pressed=true]{background:#dbf6ed;border-color:#08786d;box-shadow:inset 0 0 0 1px #08786d}
+#barras section{display:grid;grid-template-columns:94px 1fr 24px;align-items:center;gap:6px;margin:6px 0}
+#barras i{background:#edf3f5;border-radius:6px;overflow:hidden}
+#barras b{display:block;height:12px;background:#208782;border-radius:6px}
+#recuerdos{max-height:215px;overflow:auto;margin-bottom:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+#recuerdos ul{padding-left:20px;margin:6px 0 12px}
 @media print{#pausa{display:none}}
 </style>
 <aside class="card" id="pausa" aria-labelledby="pausaTitulo">
@@ -69,9 +86,31 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 <input type="date" aria-label="Fecha de la reflexión" id="pausaFecha" min="0001-01-01" max="9999-12-31">
 <button type="button" aria-label="Día siguiente" id="pausaDespues">→</button>
 <button type="button" id="pausaHoy">Hoy</button></div>
-<p aria-live="polite" id="pausaTexto"></p>
+<span id="proposito"></span><p aria-live="polite" id="pausaTexto"></p>
 <details><summary>Un minuto de calma</summary><div id="pausaPractica"></div>
 <div><small>Reflexión original de inspiración budista</small></div></details>
+<details id="cierre"><summary>Cierre del día · Ánimo y agradecimientos</summary>
+<section class="diario">
+<article>
+<h3>¿Cómo ha sido tu día?</h3>
+<section id="caras" role="group" aria-label="Ánimo del día"></section>
+<h3>Hoy agradezco…</h3>
+<textarea rows="2" aria-label="Primer agradecimiento" placeholder="1. Un momento que quiero recordar"></textarea>
+<textarea rows="2" aria-label="Segundo agradecimiento" placeholder="2. Un gesto que me hizo bien"></textarea>
+<textarea rows="2" aria-label="Tercer agradecimiento" placeholder="3. Algo que hice por mí"></textarea>
+<output id="guardado"></output>
+<small>Solo en este navegador. Quien use este perfil podrá leer tus entradas. Borrar los datos del sitio las elimina.</small>
+</article>
+<article>
+<h3 id="periodo"></h3>
+<section id="barras"></section>
+<small id="conteo"></small>
+<h3>Mis agradecimientos del mes</h3>
+<section id="recuerdos"></section>
+<button type="button" id="descargaDiario">Descargar todo el diario (.json)</button>
+</article>
+</section>
+</details>
 </aside>
 <div class="planner-toolbar"><button aria-expanded="false" class="btn secondary" id="toggleEntry" onclick="toggleEntryPanel()" type="button">＋ Registrar tarea</button><span class="hint">Oculta el formulario para ampliar los cuatro cuadrantes.</span></div><div class="cols entry-hidden" id="planner-columns"><div class="card" hidden="hidden" id="task-entry-panel"><h2>Mis tareas</h2><p class="hint">Añade una tarea y elige su cuadrante. Puedes editarla o moverla cuando cambien las prioridades.</p><form id="taskForm" onsubmit="saveTask(event)"><input id="taskId" type="hidden"/><label class="field" for="taskTitle">¿Qué necesitas hacer?</label><textarea id="taskTitle" maxlength="400" placeholder="Ej.: Revisar las programaciones de etapa" required=""></textarea><label class="field" id="taskQLabel">Cuadrante de prioridad</label><input id="taskQ" type="hidden" value="1"/><div aria-labelledby="taskQLabel" class="q-picker" role="group"><button aria-pressed="true" data-q="1" onclick="setTaskQuadrant(1)" type="button">I<small>Hacer ya</small></button><button aria-pressed="false" data-q="2" onclick="setTaskQuadrant(2)" type="button">II<small>Planificar</small></button><button aria-pressed="false" data-q="3" onclick="setTaskQuadrant(3)" type="button">III<small>Delegar</small></button><button aria-pressed="false" data-q="4" onclick="setTaskQuadrant(4)" type="button">IV<small>Postergar</small></button></div><label class="field" for="taskCategory">Área</label><select id="taskCategory"><option>Pedagógica</option><option>Organización</option><option>Equipo docente</option><option>Familias</option><option>Reuniones</option><option>Administración</option><option>Personal</option><option>Otra</option></select><label class="field" for="taskDate">Fecha de ejecución (opcional)</label><input id="taskDate" type="date"/><label class="field" for="taskDeadline">Fecha límite (opcional)</label><input id="taskDeadline" type="date"/><p class="hint" style="margin:5px 0 0">La fecha de ejecución organiza la agenda; la fecha límite señala hasta cuándo debe estar terminada.</p><div id="delegationField" hidden><label class="field" for="taskDelegate">Responsable de la tarea delegada</label><select id="taskDelegate"><option value="">Sin asignar</option><option>Docentes</option><option>Tutores</option><option>Metodológica</option><option>Hab. Comunicativas</option><option>Dep. Digital</option><option>Otros</option></select></div><div class="form-actions"><button class="btn" id="taskSave" type="submit">+ Añadir tarea</button><button class="btn light" onclick="resetTaskForm()" type="button">Limpiar</button></div></form></div><div class="card"><div class="section-heading"><div><h2>Cuadrantes de prioridades</h2><p class="hint" style="margin:0">Prioriza según urgencia e importancia.</p></div><span class="badge">4 cuadrantes</span></div><div class="matrix"><div class="quadrant q1"><h3>I · HACERLO YA <span class="count" id="count1">0</span><button type="button" class="icon-btn quadrant-add" aria-label="Añadir tarea al cuadrante 1" onclick="newQuadrantTask(1)">+</button></h3><p class="desc">Urgente e importante</p><div id="q1"></div></div><div class="quadrant q2"><h3>II · PLANIFICAR <span class="count" id="count2">0</span><button type="button" class="icon-btn quadrant-add" aria-label="Añadir tarea al cuadrante 2" onclick="newQuadrantTask(2)">+</button></h3><p class="desc">Importante, no urgente</p><div id="q2"></div></div><div class="quadrant q3"><h3>III · DELEGAR <span class="count" id="count3">0</span><button type="button" class="icon-btn quadrant-add" aria-label="Añadir tarea al cuadrante 3" onclick="newQuadrantTask(3)">+</button></h3><p class="desc">Urgente, no importante</p><div id="q3"></div></div><div class="quadrant q4"><h3>IV · ELIMINAR / POSTERGAR <span class="count" id="count4">0</span><button type="button" class="icon-btn quadrant-add" aria-label="Añadir tarea al cuadrante 4" onclick="newQuadrantTask(4)">+</button></h3><p class="desc">Ni urgente ni importante</p><div id="q4"></div></div></div></div></div><div class="card" id="compact-task-panel"><div class="section-heading"><h2>Listado de tareas</h2><button aria-expanded="false" class="btn secondary" id="toggleCompact" onclick="toggleCompactList()" type="button">Mostrar listado ▾</button></div><div hidden="hidden" id="compact-body"><div class="filters"><select id="listFilter" onchange="render()"><option value="all">Todas las tareas</option><option value="pending">Solo pendientes</option><option value="done">Archivadas (completadas)</option></select><span class="badge" id="taskCount"></span></div><p class="hint">Las tareas completadas se archivan aquí y desaparecen de los cuadrantes. Desmarca una tarea para recuperarla como pendiente.</p><div id="taskList"></div></div></div></section>
 <section class="view" id="annual"><div class="section-heading"><div><h2>Planificador de tareas recurrentes</h2><p class="hint">Conserva tus rutinas de un curso a otro. El cumplimiento se registra por año.</p></div><div><label class="field" for="yearSelect" style="display:inline">Año de seguimiento</label> <select id="yearSelect" onchange="setYear(this.value)" style="width:110px"></select></div></div><div class="annual-layout"><div class="card"><h2>Nueva tarea recurrente</h2><p class="hint">Crea una obligación mensual o anual y decide en qué meses se realiza.</p><form id="routineForm" onsubmit="saveRoutine(event)"><input id="routineId" type="hidden"/><label class="field" for="routineTitle">Tarea obligatoria</label><textarea id="routineTitle" maxlength="400" placeholder="Ej.: Revisar los criterios de evaluación" required=""></textarea><label class="field" for="routineArea">Área de trabajo</label><select id="routineArea"><option>Pedagógica</option><option>Organización</option><option>Equipo docente</option><option>Familias</option><option>Reuniones</option><option>Administración</option><option>Personal</option><option>Otra</option></select><label class="field" for="routinePriority">Prioridad</label><select id="routinePriority"><option value="alta">Alta</option><option selected="" value="media">Media</option><option value="baja">Baja</option></select><label class="field">Meses de repetición</label><div id="monthChecks" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px"></div><div class="form-actions"><button class="btn" id="routineSave" type="submit">+ Guardar rutina</button><button class="btn light" onclick="resetRoutineForm()" type="button">Limpiar</button></div></form><p class="notice">Una tarea puede repetirse en varios meses. Marcarla como realizada en 2026 no la marcará automáticamente en 2027.</p></div><div class="card"><div class="section-heading"><h2 id="monthHeading">Tareas del mes</h2><div class="filters"><select id="areaFilter" onchange="renderAnnual()"><option value="all">Todas las áreas</option></select><select id="statusFilter" onchange="renderAnnual()"><option value="all">Todas</option><option value="pending">Pendientes</option><option value="done">Realizadas</option></select></div></div><div class="month-tabs" id="monthTabs"></div><div id="routineList" class="compact-rows"></div></div></div><div class="card import-card"><div class="section-heading"><div><h2>Importación masiva de tareas anuales</h2><p class="hint">Dos columnas: <strong>Tarea</strong> y <strong>Mes</strong>. Admite CSV de Excel (.csv) y Excel (.xlsx).</p></div><div class="import-actions"><button class="btn secondary" onclick="downloadAnnualTemplate()" type="button">↓ Plantilla Excel (CSV)</button><button class="btn secondary" onclick="exportAnnualCSV()" type="button">↓ Exportar tareas (CSV)</button><label class="btn" for="annualImportFile" style="cursor:pointer">↑ Importar archivo</label><input accept=".csv,.xlsx,.xls" hidden="" id="annualImportFile" onchange="importAnnualFile(event)" type="file"/></div></div><p class="hint" style="margin:0">Cada fila crea una tarea para un mes. Si repites el mismo nombre en distintos meses, se agrupará en una sola tarea recurrente. Se omiten las coincidencias existentes para evitar duplicados. Las tareas importadas se asignan al área «Organización» y prioridad «Media», editables después.</p><div class="import-status" id="importStatus" role="status"></div></div></section>
@@ -307,8 +346,115 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     '¿Qué gesto de bondad nace de esta reflexión?'
   ];
   const fecha = el('pausaFecha');
+  const temas = ['El arte de comenzar de nuevo','El amor hacia uno mismo','La aceptación',
+    'Vivir el presente','La compasión','La paciencia','La serenidad','El desapego',
+    'El crecimiento interior','La gratitud','La impermanencia','La paz interior'];
+  const estados = ['Muy difícil','Difícil','Regular','Bueno','Muy bueno'];
+  const caras = ['😢','🙁','😐','🙂','😄'];
+  const campos = [...document.querySelectorAll('#cierre textarea')];
+  const prefijo = 'bitacora.pausa.v1.';
+  const estado = el('guardado');
+  let diaActivo, animo, pendiente = false;
+  const botones = estados.map((nombre,i) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    const cara = document.createElement('span');
+    cara.textContent = caras[i];
+    boton.append(cara,nombre);
+    boton.onclick = () => {
+      animo = animo === i ? null : i;
+      marcar();
+      guardarDia();
+    };
+    el('caras').append(boton);
+    return boton;
+  });
+  function marcar() {
+    botones.forEach((boton,i) => boton.setAttribute('aria-pressed',String(i === animo)));
+  }
+  function leer(dia) {
+    return JSON.parse(localStorage.getItem(prefijo + dia));
+  }
+  function historial(mes = '') {
+    return Object.keys(localStorage).filter(k => k.startsWith(prefijo + mes))
+      .sort().reverse().map(k => k.slice(prefijo.length));
+  }
+  function resumenMes() {
+    const totales = estados.map(() => 0);
+    const lista = el('recuerdos');
+    lista.replaceChildren();
+    for (const dia of historial(diaActivo.slice(0,7))) {
+      const dato = leer(dia);
+      if (dato.animo !== null) totales[dato.animo]++;
+      const notas = dato.gracias.filter(texto => texto.trim());
+      if (!notas.length) continue;
+      const enlace = document.createElement('button');
+      enlace.type = 'button';
+      enlace.textContent = dia.split('-').reverse().join('/') + ' ' + (caras[dato.animo] || '');
+      enlace.onclick = () => { mostrar(dia); campos[0].focus(); };
+      const ul = document.createElement('ul');
+      for (const nota of notas) {
+        const li = document.createElement('li');
+        li.textContent = nota;
+        ul.append(li);
+      }
+      lista.append(enlace,ul);
+    }
+    if (!lista.children.length) lista.textContent = 'Aquí aparecerán tus agradecimientos.';
+    const total = totales.reduce((a,b) => a+b,0);
+    el('conteo').textContent = total ? 'Días con registro de ánimo · ' + total : 'Aún no has registrado tu ánimo este mes.';
+    el('barras').replaceChildren(...totales.map((n,i) => {
+      const fila = document.createElement('section');
+      const base = document.createElement('i');
+      const barra = document.createElement('b');
+      barra.style.width = (100*n/(total || 1)) + '%';
+      base.append(barra);
+      fila.append(caras[i]+' '+estados[i],base,String(n));
+      return fila;
+    }));
+  }
+  function guardarDia() {
+    const gracias = campos.map(c => c.value);
+    try {
+      if (animo === null && !gracias.some(t => t.trim())) localStorage.removeItem(prefijo + diaActivo);
+      else localStorage.setItem(prefijo + diaActivo,JSON.stringify({animo,gracias}));
+      pendiente = false;
+      estado.textContent = 'Cambios guardados en este navegador';
+      resumenMes();
+    } catch {
+      pendiente = true;
+      estado.textContent = 'No se pudo guardar. Copia tus textos antes de salir.';
+    }
+  }
+  campos.forEach(c => c.oninput = guardarDia);
+  function cargarDia(dia) {
+    diaActivo = dia;
+    try {
+      const dato = leer(dia);
+      animo = dato?.animo ?? null;
+      marcar();
+      campos.forEach((c,i) => c.value = dato?.gracias[i] ?? '');
+      estado.textContent = dato ? 'Entrada guardada · Pulsa de nuevo la cara para quitarla.' : '';
+      resumenMes();
+    } catch {
+      estado.textContent = 'No se pudo abrir el diario en este navegador.';
+      [...campos,...botones].forEach(c => c.disabled = true);
+    }
+  }
+  el('descargaDiario').onclick = () => {
+    const datos = historial().map(dia => {
+      const dato = leer(dia);
+      return {dia,animo:estados[dato.animo] ?? null,gracias:dato.gracias};
+    });
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}));
+    enlace.download = 'mi-diario-'+dateLocal(new Date())+'.json';
+    enlace.click();
+    setTimeout(() => URL.revokeObjectURL(enlace.href),10000);
+  };
   let hoy = dateLocal(new Date());
   function mostrar(valor) {
+    if (pendiente) { fecha.value = diaActivo; return; }
     fecha.value = valor;
     const d = fecha.valueAsDate;
     const mes = d.getUTCMonth();
@@ -317,6 +463,10 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     const [frase, practica] = lecturas[indice];
     el('pausaTexto').textContent = frase + ' ' + preguntas[(mes + indice * 3) % 12];
     el('pausaPractica').textContent = practica;
+    const nombreMes = d.toLocaleDateString('es-ES',{month:'long',timeZone:'UTC'});
+    el('proposito').textContent = nombreMes[0].toUpperCase()+nombreMes.slice(1)+' · '+temas[mes];
+    el('periodo').textContent = 'Mi ánimo en '+nombreMes+' de '+d.getUTCFullYear();
+    cargarDia(valor);
     el('pausaAntes').disabled = valor === fecha.min;
     el('pausaDespues').disabled = valor === fecha.max;
   }
@@ -326,7 +476,7 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
   el('pausaHoy').onclick = () => mostrar(dateLocal(new Date()));
   function actualizar() {
     const actual = dateLocal(new Date());
-    if (actual !== hoy && fecha.value === hoy) mostrar(actual);
+    if (actual !== hoy && fecha.value === hoy && !el("cierre").open) mostrar(actual);
     hoy = actual;
   }
   mostrar(hoy);
