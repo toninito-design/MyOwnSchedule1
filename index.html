@@ -40,7 +40,54 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 @media(max-width:750px){.meeting-grid,.meeting-row-grid{grid-template-columns:1fr}.meeting-record{grid-template-columns:1fr}.meeting-grid input{min-width:0}}
 @media print{body{background:white!important}#meetingPrint h1,#meetingPrint h2{color:#111!important}#meetingPrint th:first-child{width:6%}}
 @media print{@page{size:A4;margin:15mm}body>*{display:none!important}body main.wrap{display:block!important;margin:0;padding:0;max-width:none}main.wrap>*{display:none!important}main.wrap>#meetingPrint{display:block!important;color:#111;font:11pt/1.5 Arial,sans-serif}#meetingPrint h1{font-size:20pt}#meetingPrint h2{font-size:14pt;margin-top:22px}#meetingPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0}#meetingPrint th,#meetingPrint td{border:1px solid #bbb;padding:7px;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}#meetingPrint tr{break-inside:avoid}#meetingPrint thead{display:table-header-group}#meetingPrint .print-notes{white-space:pre-wrap;overflow-wrap:anywhere}#meetingPrint .print-field{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}#meetingPrint h2{break-after:avoid}}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0B3C5D"></head><body><header><div><h1>Cuaderno de <span>Bitácora</span></h1><div class="brand-chip">Toni Zarzoso · Liderazgo educativo &amp; IA</div><div class="subtitle">Prioriza lo importante. Organiza tu tiempo con claridad.</div></div><div class="top-actions"><button onclick="exportData()">↓ Exportar copia</button><button onclick="document.getElementById('importFile').click()">↑ Importar copia</button><input accept=".json,application/json" hidden="" id="importFile" onchange="importData(event)" type="file"/></div></header><main class="wrap"><nav class="nav"><button class="active" data-view="matrix" onclick="showView('matrix')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path><path d="m9 16 2 2 4-4"></path></svg> Planificador Tareas</button><button data-view="overview" onclick="showView('overview')">▦ Vista general</button><button data-view="annual" onclick="showView('annual')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg> Planificador anual</button><button data-view="summary" onclick="showView('summary')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 4 3 5-7"></path></svg> Resumen</button><button data-view="delegated" onclick="showView('delegated')">↗ Tareas delegadas</button><button data-view="meetings" onclick="showView('meetings')">Registro reuniones</button><button data-view="todo" onclick="showView('todo')">✓ To-Do</button></nav>
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0B3C5D"></head><body><header><div><h1>Cuaderno de <span>Bitácora</span></h1><div class="brand-chip">Toni Zarzoso · Liderazgo educativo &amp; IA</div><div class="subtitle">Prioriza lo importante. Organiza tu tiempo con claridad.</div></div><div class="top-actions"><button onclick="exportData()">↓ Exportar copia</button><button onclick="document.getElementById('importFile').click()">↑ Importar copia</button><input accept=".json,application/json" hidden="" id="importFile" onchange="importData(event)" type="file"/></div></header><main class="wrap"><nav class="nav"><button class="active" data-view="matrix" onclick="showView('matrix')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path><path d="m9 16 2 2 4-4"></path></svg> Planificador Tareas</button><button data-view="overview" onclick="showView('overview')">▦ Vista general</button><button data-view="annual" onclick="showView('annual')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg> Planificador anual</button><button data-view="summary" onclick="showView('summary')"><svg aria-hidden="true" class="lucide" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l4-5 4 3 5-7"></path></svg> Resumen</button><button data-view="delegated" onclick="showView('delegated')">↗ Tareas delegadas</button><button data-view="meetings" onclick="showView('meetings')">Registro reuniones</button><button data-view="todo" onclick="showView('todo')">✓ To-Do</button><button data-view="mandala" onclick="showView('mandala')">🌸 Mi Mandala Vital</button></nav>
+<style>
+#mandala{color:#193c52}
+#mandala .tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:13px 0}
+#mandala button{background:white;border:1px solid #ccdde4;border-radius:11px;color:#16465b;padding:10px;cursor:pointer}
+#mandala button:hover,#mandala button:focus-visible{outline:2px solid #10877f}
+#mandala .primary{background:#096b68;color:white}
+#mandala select{max-width:100%;width:auto}
+#mandala dialog{width:min(490px,94vw);max-height:85vh;border:0;border-radius:20px;padding:24px;color:inherit}
+#mandala dialog::backdrop{background:#102f47aa}
+#mandala label,#pasoNota{display:block;margin:10px 0;font-weight:600}
+#mandala input:not([type=color]),#mandala textarea,#pasoNota textarea{width:100%;padding:10px;border:1px solid #cbdce1;border-radius:9px;font:inherit;background:white}
+#mvLayout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+#mvScroll{overflow:auto}
+#mvGrid,#mvGrid section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#mvGrid{min-width:760px}
+#mvGrid section{gap:2px}
+#mandala #mvGrid button{min-height:84px;font:12px/1.3 inherit;font-size:12px;overflow-wrap:anywhere;padding:4px;border:0;border-radius:6px;background:color-mix(in srgb,var(--tone) 12%,white)}
+#mandala #mvGrid .area{background:color-mix(in srgb,var(--tone) 34%,white);font-weight:bold;border-top:4px solid var(--tone)}
+#mandala #mvGrid .goal{background:#113f55;color:white;font-weight:bold}
+#mvStats{background:#f1f8f8;padding:16px;border-radius:16px;overflow-wrap:anywhere}
+#mvStats svg{display:block;width:100%;max-width:300px;margin:auto}
+#mvStats p{border-left:5px solid;padding-left:9px}
+#pasoNota[hidden],#paso[hidden]{display:none!important}
+#paso{margin:12px 0;max-width:620px;background:#ffffffdb;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+@media(max-width:1100px){#mvLayout{grid-template-columns:100%}#mandala.card{padding:12px}}
+@media print{
+body.mvPrint main.wrap>#meetingPrint,body.mvPrint #mandala>*:not(#mvLayout,#mvTitle),body.mvPrint #mvStats{display:none!important}
+body.mvPrint main.wrap>#mandala,body.mvPrint #mvLayout{display:block!important;padding:0;border:0}
+body.mvPrint #mvGrid{min-width:0;gap:3px;print-color-adjust:exact}
+body.mvPrint #mandala #mvGrid button{min-height:20mm;font-size:8pt}
+body.mvPrint #mvScroll{overflow:visible}
+}
+</style>
+<section class="view card" id="mandala">
+<h2 id="mvTitle">Mi Mandala Vital</h2>
+<p>Empieza por el centro. Elige hasta ocho dimensiones y concreta un pequeño paso en cada casilla exterior. Puedes volver cuando quieras.</p>
+<div class="tools">
+<button class="primary" id="mvBlank">＋ En blanco</button>
+<button id="mvSample">🌸 Usar plantilla</button>
+<button id="mvGuide">Crear con preguntas</button>
+</div>
+<small>Se guarda con tu agenda y se sincroniza si tienes activada tu cuenta. La valoración del día queda en este navegador.</small>
+<div id="mvBar" class="tools"></div>
+<div id="mvLayout"><div id="mvScroll"><div id="mvGrid"></div></div><aside id="mvStats"></aside></div>
+<section id="mvReview"></section>
+<dialog id="mvDialog"><form id="mvForm"></form></dialog>
+</section>
 <section class="view active" id="matrix">
 <style>
 #pausa{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#f3fbf9,#d9eff1);margin-bottom:20px;padding:20px clamp(16px,3vw,36px);color:#164960}
@@ -94,7 +141,7 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 <span id="proposito"></span><p aria-live="polite" id="pausaTexto"></p>
 <details><summary>Un minuto de calma</summary><div id="pausaPractica"></div>
 <div><small>Reflexión original de inspiración budista</small></div></details>
-<details id="cierre"><summary>Cierre del día · Ánimo y agradecimientos</summary>
+<section id="paso" hidden></section><details id="cierre"><summary>Cierre del día · Ánimo y agradecimientos</summary>
 <section class="diario">
 <article>
 <h3>¿Cómo ha sido tu día?</h3>
@@ -103,7 +150,7 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 <textarea rows="2" aria-label="Primer agradecimiento" placeholder="1. Un momento que quiero recordar"></textarea>
 <textarea rows="2" aria-label="Segundo agradecimiento" placeholder="2. Un gesto que me hizo bien"></textarea>
 <textarea rows="2" aria-label="Tercer agradecimiento" placeholder="3. Algo que hice por mí"></textarea>
-<output id="guardado"></output>
+<label id="pasoNota" hidden>Kaizen · ¿Cómo me ha ido con mi pequeño paso?<textarea id="pasoTexto" rows="2"></textarea></label><output id="guardado"></output>
 <small>Solo en este navegador. Quien use este perfil podrá leer tus entradas. Borrar los datos del sitio las elimina.</small>
 </article>
 <article>
@@ -265,7 +312,7 @@ async function importAnnualFile(event){let file=event.target.files?.[0];if(!file
  }catch(e){el('importStatus').textContent='Error: '+e.message;alert(e.message)}finally{event.target.value=''}}
 function initAnalyticsYears(){let sel=el('analyticsYear'),current=new Date().getFullYear();for(let y=current-5;y<=current+8;y++)sel.append(new Option(String(y),String(y)));sel.value=String(current)}
 initAnalyticsYears();
-function renderSummary(){let now=new Date(),month=now.getMonth(),year=now.getFullYear(),urgent=state.tasks.filter(t=>!t.done&&t.q===1),routines=state.routines.filter(r=>r.months.includes(month)&&!doneRoutine(r,year,month));el('sTotal').textContent=state.tasks.filter(t=>!t.done).length;el('sUrgent').textContent=state.tasks.filter(t=>!t.done&&(t.q===1||t.q===3)).length;el('sDone').textContent=state.tasks.filter(t=>t.done).length;el('sMonth').textContent=routines.length;el('summaryMonthLabel').textContent=MONTHS[month]+' '+year;let a=el('summaryUrgent'),b=el('summaryRoutines');a.replaceChildren();b.replaceChildren();if(!urgent.length)empty(a,'No tienes tareas urgentes e importantes pendientes.');else urgent.forEach(t=>a.append(taskCard(t)));if(!routines.length)empty(b,'Todas las rutinas del mes están realizadas o no hay rutinas programadas.');else routines.forEach(r=>b.append(routineCard(r,year,month,false)))}function render(){renderTasks();renderAnnual();renderSummary();renderOverview();renderAnalytics();renderDelegated();renderMeetingList();if(activeMeetingId)renderMeetingRows()}function exportData(){let payload={app:'Cuaderno de Bitácora',version:1,exportedAt:new Date().toISOString(),data:state},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Cuaderno_Bitacora_Copia_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}async function importData(e){let f=e.target.files?.[0];if(!f)return;try{let raw=JSON.parse(await f.text()),data=raw.data||raw;if(!Array.isArray(data.tasks)||!Array.isArray(data.routines)||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks))throw Error('Estructura incompatible');if(!confirm(data.meetings===undefined?'La copia reemplazará las tareas, rutinas y su historial. Las reuniones actuales se conservarán porque esta copia no contiene reuniones. ¿Continuar?':'La importación reemplazará todos los datos actuales, incluidas las reuniones. ¿Continuar?'))return;if(data.meetings!==undefined&&!Array.isArray(data.meetings))throw Error('Registro de reuniones incompatible');state={...data,todo:data.todo===undefined?state.todo:data.todo,tasks:data.tasks,routines:data.routines,checks:data.checks,meetings:data.meetings===undefined?(state.meetings||[]):data.meetings};activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;persist();resetTaskForm();resetRoutineForm();render();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: '+err.message)}finally{e.target.value=''}}
+function renderSummary(){let now=new Date(),month=now.getMonth(),year=now.getFullYear(),urgent=state.tasks.filter(t=>!t.done&&t.q===1),routines=state.routines.filter(r=>r.months.includes(month)&&!doneRoutine(r,year,month));el('sTotal').textContent=state.tasks.filter(t=>!t.done).length;el('sUrgent').textContent=state.tasks.filter(t=>!t.done&&(t.q===1||t.q===3)).length;el('sDone').textContent=state.tasks.filter(t=>t.done).length;el('sMonth').textContent=routines.length;el('summaryMonthLabel').textContent=MONTHS[month]+' '+year;let a=el('summaryUrgent'),b=el('summaryRoutines');a.replaceChildren();b.replaceChildren();if(!urgent.length)empty(a,'No tienes tareas urgentes e importantes pendientes.');else urgent.forEach(t=>a.append(taskCard(t)));if(!routines.length)empty(b,'Todas las rutinas del mes están realizadas o no hay rutinas programadas.');else routines.forEach(r=>b.append(routineCard(r,year,month,false)))}function render(){window.mvDraw?.();renderTasks();renderAnnual();renderSummary();renderOverview();renderAnalytics();renderDelegated();renderMeetingList();if(activeMeetingId)renderMeetingRows()}function exportData(){let payload={app:'Cuaderno de Bitácora',version:1,exportedAt:new Date().toISOString(),data:state},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Cuaderno_Bitacora_Copia_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}async function importData(e){let f=e.target.files?.[0];if(!f)return;try{let raw=JSON.parse(await f.text()),data=raw.data||raw;if(!Array.isArray(data.tasks)||!Array.isArray(data.routines)||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks))throw Error('Estructura incompatible');if(!confirm(data.meetings===undefined?'La copia reemplazará las tareas, rutinas y su historial. Las reuniones actuales se conservarán porque esta copia no contiene reuniones. ¿Continuar?':'La importación reemplazará todos los datos actuales, incluidas las reuniones. ¿Continuar?'))return;if(data.meetings!==undefined&&!Array.isArray(data.meetings))throw Error('Registro de reuniones incompatible');state={...data,todo:data.todo===undefined?state.todo:data.todo,tasks:data.tasks,routines:data.routines,checks:data.checks,meetings:data.meetings===undefined?(state.meetings||[]):data.meetings};activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;persist();resetTaskForm();resetRoutineForm();render();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: '+err.message)}finally{e.target.value=''}}
 // V7 adds meetings without renaming the original local storage key.
 if(!Array.isArray(state.meetings))state.meetings=[];
 let activeMeetingId=null,pendingAgreement=null,editingSubtask=null;
@@ -311,7 +358,7 @@ E('td-charts').onclick=()=>{stats=true;selected=null;draw();};window.renderTodo=
 <script>
 (()=>{const panel=document.createElement('section');panel.style.cssText='padding:10px 16px;background:#eaf4fa;border-bottom:1px solid #cbd5e1;display:flex;gap:8px;align-items:center;flex-wrap:wrap';panel.innerHTML='<strong>☁ Sincronización</strong><span id="cloudStatus" role="status">Modo local</span><button type="button" class="btn light" id="cloudAccount">Conectar cuenta</button><button type="button" class="btn light" id="cloudRetry" hidden>Sincronizar ahora</button>';document.body.prepend(panel);
 const status=t=>document.getElementById('cloudStatus').textContent=t,account=document.getElementById('cloudAccount'),retry=document.getElementById('cloudRetry');if(!window.supabase){status('Sin conexión al servicio · guardado local');return;}
-const client=window.supabase.createClient("https://mgckkzgxpzpusqbrodph.supabase.co","sb_publishable_G5DIYE5nY5U0vDIcLwOQ5w_hfqKLwbd"),metaKey=KEY+'-cloud-meta';let user=null,busy=false,blocked=false,timer,meta={};try{meta=JSON.parse(localStorage.getItem(metaKey))||{}}catch{}const store=()=>localStorage.setItem(metaKey,JSON.stringify(meta));const snapshot=()=>JSON.stringify(state);const empty=()=>!state.tasks.length&&!state.routines.length&&!Object.keys(state.checks).length&&!(state.meetings||[]).length&&!(state.todo?.items||[]).length&&!(state.todo?.lists||[]).some(l=>!['inbox','school','family','personal','ideas'].includes(l.id));function backup(){localStorage.setItem(KEY+'-rescue-'+Date.now(),snapshot());}function apply(row){if(!row.payload||!Array.isArray(row.payload.tasks)||!Array.isArray(row.payload.routines)||!row.payload.checks)throw Error('Formato remoto no válido');backup();state=row.payload;state.meetings||=[];activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;localStorage.setItem(KEY,snapshot());meta={owner:user.id,revision:row.revision,clean:snapshot()};store();render();window.renderTodo?.();}
+const client=window.supabase.createClient("https://mgckkzgxpzpusqbrodph.supabase.co","sb_publishable_G5DIYE5nY5U0vDIcLwOQ5w_hfqKLwbd"),metaKey=KEY+'-cloud-meta';let user=null,busy=false,blocked=false,timer,meta={};try{meta=JSON.parse(localStorage.getItem(metaKey))||{}}catch{}const store=()=>localStorage.setItem(metaKey,JSON.stringify(meta));const snapshot=()=>JSON.stringify(state);const empty=()=>!state.mandalas?.length&&!state.tasks.length&&!state.routines.length&&!Object.keys(state.checks).length&&!(state.meetings||[]).length&&!(state.todo?.items||[]).length&&!(state.todo?.lists||[]).some(l=>!['inbox','school','family','personal','ideas'].includes(l.id));function backup(){localStorage.setItem(KEY+'-rescue-'+Date.now(),snapshot());}function apply(row){if(!row.payload||!Array.isArray(row.payload.tasks)||!Array.isArray(row.payload.routines)||!row.payload.checks)throw Error('Formato remoto no válido');backup();state=row.payload;state.meetings||=[];activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;localStorage.setItem(KEY,snapshot());meta={owner:user.id,revision:row.revision,clean:snapshot()};store();render();window.renderTodo?.();}
 async function read(){const {data,error}=await client.from('bitacora_documents').select('revision,payload').eq('user_id',user.id).maybeSingle();if(error)throw error;return data;}
 async function sync(manual=false){if(!user||busy||blocked&&!manual)return;busy=true;try{let row=await read(),local=snapshot(),dirty=local!==meta.clean,owned=meta.owner===user.id;if(!owned){if(meta.owner&&meta.owner!==user.id&&!empty())throw Error('Este navegador contiene datos de otra cuenta. Exporta una copia y usa otro perfil del navegador.');if(row){if(!empty()&&!confirm('Hay datos locales y una copia en la nube. ¿Cargar la copia de la nube? Se conservará una copia local de rescate. Pulsa Cancelar para no sincronizar.')){blocked=true;status('Sincronización pausada · copias distintas');return;}apply(row);}else{if(!empty()&&!confirm('¿Subir los datos actuales de este dispositivo a tu cuenta privada?')){blocked=true;status('Pendiente de autorizar primera copia');return;}meta={owner:user.id,revision:0,clean:null};store();}row=await read();local=snapshot();dirty=local!==meta.clean;}
 if(row&&row.revision!==meta.revision){if(dirty){blocked=true;status('Conflicto · cambios en ambos dispositivos');if(!manual)return;const choice=prompt('Hay cambios locales y remotos. Escribe NUBE para cargar la copia remota o LOCAL para subir la copia de este dispositivo. Se conservará una copia de rescate local. Cancelar mantiene ambas copias.');if(choice==='NUBE'){apply(row);blocked=false;status('Sincronizado');return;}if(choice!=='LOCAL')return;backup();localStorage.setItem(KEY+'-remote-rescue-'+Date.now(),JSON.stringify(row.payload));meta.revision=row.revision;store();}else{if(!manual&&document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;apply(row);blocked=false;status('Sincronizado');return;}}
@@ -376,7 +423,7 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     'El crecimiento interior','La gratitud','La impermanencia','La paz interior'];
   const estados = ['Muy difícil','Difícil','Regular','Bueno','Muy bueno'];
   const caras = ['😢','🙁','😐','🙂','😄'];
-  const campos = [...document.querySelectorAll('#cierre textarea')];
+  const campos = [...document.querySelectorAll('#cierre article > textarea')];
   const prefijo = 'bitacora.pausa.v1.';
   const estado = el('guardado');
   let diaActivo, animo, pendiente = false;
@@ -521,9 +568,11 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     }
   }
   el('descargaDiario').onclick = () => {
-    const datos = historial().map(dia => {
-      const dato = leer(dia);
-      return {dia,animo:estados[dato.animo] ?? null,gracias:dato.gracias};
+    const diasKaizen = Object.keys(localStorage).filter(k=>k.startsWith('kaizen.v1.')).map(k=>k.slice('kaizen.v1.'.length));
+    const datos = [...new Set([...historial(),...diasKaizen])].sort().reverse().map(dia => {
+      const dato = leer(dia) || {animo:null,gracias:['','','']};
+      const kaizen = JSON.parse(localStorage.getItem('kaizen.v1.'+dia));
+      return {dia,kaizen,animo:estados[dato.animo] ?? null,gracias:dato.gracias};
     });
     const enlace = document.createElement('a');
     enlace.href = URL.createObjectURL(new Blob([JSON.stringify(datos,null,2)],{type:'application/json'}));
@@ -545,7 +594,7 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     const nombreMes = d.toLocaleDateString('es-ES',{month:'long',timeZone:'UTC'});
     el('proposito').textContent = nombreMes[0].toUpperCase()+nombreMes.slice(1)+' · '+temas[mes];
     el('periodo').textContent = 'Mi ánimo en '+nombreMes+' de '+d.getUTCFullYear();
-    cargarDia(valor);
+    cargarDia(valor);window.mvDay?.(valor);
     el('pausaAntes').disabled = valor === fecha.min;
     el('pausaDespues').disabled = valor === fecha.max;
   }
@@ -561,6 +610,193 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
   mostrar(hoy);
   document.addEventListener('visibilitychange', actualizar);
   setInterval(actualizar, 30000);
+})();
+</script>
+<script>
+(() => {
+ const template = [
+ '🧘|Paz interior|Respirar antes de responder|Meditar cinco minutos|Pasear en silencio|Soltar una exigencia|Aceptar un error|Apagar avisos|Descansar sin pantalla|Observar mis pensamientos',
+ '❤️|Familia|Llamar a un familiar|Cocinar juntos|Compartir una foto|Escuchar sin interrumpir|Organizar una salida|Cenar sin móvil|Pedir disculpas|Dar las gracias',
+ '🌿|Salud física|Estirar al despertar|Pasear tras comer|Beber agua|Preparar fruta|Acostarme a tiempo|Subir escaleras|Descansar la vista|Bailar una canción',
+ '📚|Aprendizaje|Leer diez páginas|Anotar una duda|Practicar un idioma|Compartir una idea|Visitar la biblioteca|Revisar apuntes|Probar una técnica|Pedir consejo',
+ '🎯|Trabajo|Elegir una prioridad|Reservar tiempo de concentración|Delegar una tarea|Revisar la semana|Reconocer un logro|Pedir opinión|Ordenar la mesa|Cerrar a tiempo',
+ '🤝|Relaciones|Escribir a un amigo|Invitar a un café|Celebrar un éxito ajeno|Ofrecer ayuda|Preguntar cómo está|Conocer a alguien|Poner un límite|Retomar un contacto',
+ '🙏|Espiritualidad|Leer una reflexión|Contemplar el cielo|Practicar la bondad|Agradecer un gesto|Dedicar un buen deseo|Observar el cambio|Caminar con atención|Ayudar sin esperar nada',
+ '🎨|Tiempo personal|Dibujar algo|Escuchar un disco|Cuidar una planta|Explorar un barrio|Escribir por placer|Hacer una foto|Probar una receta|Reservar una tarde'
+ ];
+ const questions=['¿Qué te daría calma?','¿A quién quieres cuidar?','¿Qué necesita tu cuerpo?','¿Qué deseas aprender?','¿Qué cambiarías en tu trabajo?','¿Qué relación quieres cultivar?','¿Qué da sentido a tu vida?','¿Qué afición quieres recuperar?'];
+ const tones=['#379584','#dc7981','#8ab74d','#508bd5','#d79530','#9874cf','#4ab2ca','#d673ae'];
+ const make=(tag,text)=>node(tag,'',text);
+ const list=()=>state.mandalas||[];
+ const year=()=>new Date().getFullYear();
+ const dialog=el('mvDialog'), form=el('mvForm');
+ let selected, month=new Date().getMonth(), currentDay=dateLocal(new Date());
+ function button(label,fn){
+   const b=make('button',label); b.type='button'; b.onclick=fn; return b;
+ }
+ function menu(items,value,fn){
+   const s=make('select');
+   items.forEach(([id,label])=>s.add(new Option(label,id)));
+   s.value=value; s.onchange=()=>fn(s.value); return s;
+ }
+ function field(title,value,type='text'){
+   const label=make('label',title), input=make('input');
+   input.type=type; input.value=value; label.append(input); form.append(label); return input;
+ }
+ function start(title){
+   form.replaceChildren(make('h2',title));
+ }
+ function finish(save,extra=[]){
+   const row=make('div'); row.className='tools';
+   const ok=make('button','Guardar'); ok.type='submit'; ok.className='primary';
+   row.append(ok,...extra,button('Cancelar',()=>dialog.close())); form.append(row);
+   const original=state;
+   form.onsubmit=e=>{
+     e.preventDefault();
+     if(original!==state){dialog.close();alert('La agenda cambió. Vuelve a abrir la casilla.');return}
+     dialog.close();save();persist();draw();
+   };
+   dialog.showModal();
+ }
+ function create(mode,source){
+   const sample=mode==='sample';
+   start(source?'Duplicar sin avances ni revisiones':'Nuevo mandala');
+   const name=field('Nombre',source?source.name+' · copia':'Mi mandala '+(list().length+1));
+   name.required=true;
+   const y=field('Año',source?source.year+1:year(),'number');y.min=1900;y.max=9999;y.required=true;
+   const goal=field('¿Qué persona quiero llegar a ser?',source?.goal||(sample?'Ser mi mejor versión':''));
+   const answers=mode==='guide'?questions.map(q=>field(q,'')):[];
+   finish(()=>{
+     const areas=template.map((line,i)=>{
+       const [icon,title,...steps]=line.split('|');
+       const old=source?.areas[i];
+       return {icon:old?.icon??(sample?icon:''),title:old?.title??(sample?title:answers[i]?.value.trim()||''),color:old?.color||tones[i],
+        steps:steps.map((text,j)=>({text:old?.steps[j].text??(sample?text:''),status:0}))};
+     });
+     selected=uid();
+     (state.mandalas??=[]).push({id:selected,name:name.value.trim()||'Mi mandala',goal:goal.value.trim(),year:+y.value,areas,reviews:{}});
+   });
+ }
+ el('mvBlank').onclick=()=>create('blank');
+ el('mvSample').onclick=()=>create('sample');
+ el('mvGuide').onclick=()=>create('guide');
+ function edit(m,a,s){
+   start(s?'Mi acción':a?'Dimensión':'Mi propósito');
+   const text=field(s?'¿Qué pequeño paso puedo dar?':a?'Nombre del área':'Propósito',s?s.text:a?a.title:m.goal);
+   if(s){
+     const status=menu(['Pendiente','En marcha','Completada'].map((t,i)=>[i,t]),s.status,()=>{});
+     status.setAttribute('aria-label','Estado');form.append(status);
+     let destination;
+     function send(kind){
+       if(!text.value.trim())return text.focus();
+       destination=kind;form.requestSubmit();
+     }
+     finish(()=>{
+       s.text=text.value.trim();s.status=s.text?+status.value:0;
+       if(destination==='task'){newQuadrantTask(2);el('taskTitle').value=s.text}
+       if(destination==='routine'){showView('annual');resetRoutineForm();el('routineTitle').value=s.text;el('routineTitle').focus()}
+     },[button('Preparar tarea',()=>send('task')),button('Preparar rutina',()=>send('routine'))]);
+   }else if(a){
+     const icon=field('Icono',a.icon),color=field('Color',a.color,'color');
+     finish(()=>Object.assign(a,{title:text.value.trim(),icon:icon.value,color:color.value}));
+   }else{
+     const name=field('Nombre del mandala',m.name);name.required=true;
+     finish(()=>{m.name=name.value;m.goal=text.value.trim()});
+   }
+ }
+ function areaName(a,i){return [a.icon,a.title||'Área '+(i+1)].join(' ').trim()}
+ const idx=n=>n<4?n:n-1;
+ function grid(m){
+   const root=el('mvGrid');root.replaceChildren();
+   for(let k=0;k<9;k++){
+     const block=make('section');root.append(block);
+     for(let j=0;j<9;j++){
+       const i=idx(k===4?j:k), a=m.areas[i];
+       const center=k===4&&j===4;
+       const s=k!==4&&j!==4?a.steps[idx(j)]:null;
+       const text=center?(m.goal||'Mi propósito'):s?(['','◐ ','✓ '][s.status]+(s.text||'＋')):areaName(a,i);
+       const b=button(text,()=>edit(m,center?null:a,s));
+       b.className=center?'goal':s?'action':'area';
+       if(!center)b.style.setProperty('--tone',a.color);
+       if(s)b.setAttribute('aria-label',areaName(a,i)+' · Acción '+(idx(j)+1)+' · '+text);
+       block.append(b);
+     }
+   }
+ }
+ function stats(m){
+   const box=el('mvStats');box.replaceChildren(make('h3','Avance por dimensión'));
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','-115 -115 230 230');svg.setAttribute('aria-hidden','true');box.append(svg);
+   const point=(v,i)=>[v*Math.sin(i*Math.PI/4),-v*Math.cos(i*Math.PI/4)];
+   function polygon(values,fill,stroke){
+     const poly=document.createElementNS(svg.namespaceURI,'polygon');
+     poly.setAttribute('points',values.map(point).join(' '));poly.setAttribute('fill',fill);poly.setAttribute('stroke',stroke);svg.append(poly);
+   }
+   for(const r of [22,44,66,88])polygon(Array(8).fill(r),'none','#b8d5d8');
+   const values=m.areas.map((a,i)=>{
+     const items=a.steps.filter(s=>s.text),done=items.filter(s=>s.status===2).length;
+     const ratio=done/(items.length||1);
+     const t=document.createElementNS(svg.namespaceURI,'text'),[x,y]=point(103,i);
+     t.setAttribute('x',x);t.setAttribute('y',y+5);t.setAttribute('text-anchor','middle');t.textContent=i+1;svg.append(t);
+     const p=make('p',(i+1)+'. '+areaName(a,i)+' · '+(items.length?done+'/'+items.length+' · '+Math.round(ratio*100)+'%':'Sin acciones'));
+     p.style.borderColor=a.color;box.append(p);return ratio*88;
+   });
+   polygon(values,'#159f9444','#08766c');
+   box.append(make('small','Solo cuentan las acciones escritas. ◐ En marcha · ✓ Completada'));
+ }
+ function draw(){
+   const bar=el('mvBar'),review=el('mvReview');
+   bar.replaceChildren();review.replaceChildren();
+   const all=list(),m=all.find(x=>x.id===selected)||all.at(-1);
+   el('mvLayout').style.display=m?'':'none';
+   el('mvTitle').textContent=m?m.name+' · '+m.year:'Mi Mandala Vital';
+   daily(currentDay);
+   if(!m)return;
+   selected=m.id;
+   const history=menu(all.map(x=>[x.id,x.year+' · '+x.name]),m.id,id=>{selected=id;draw()});
+   history.setAttribute('aria-label','Histórico de mandalas');
+   bar.append(history,button('Duplicar',()=>create('',m)),button('Imprimir / PDF',()=>{
+     document.body.classList.add('mvPrint');window.print();
+   }),button('Eliminar',()=>{
+     if(confirm('¿Eliminar '+m.name+' y todas sus revisiones?')){
+       state.mandalas=all.filter(x=>x!==m);persist();draw();
+     }
+   }));
+   grid(m);stats(m);
+   const selector=menu(MONTHS.map((n,i)=>[i,n]),month,v=>{month=+v;draw()});
+   selector.setAttribute('aria-label','Mes de revisión');
+   const notes=make('textarea');notes.rows=4;notes.value=m.reviews[month]||'';
+   notes.placeholder='¿Qué avances he notado? ¿Qué me ha costado? ¿Qué quiero probar el próximo mes?';
+   notes.setAttribute('aria-label','Reflexión mensual');
+   notes.oninput=()=>{m.reviews[month]=notes.value;persist()};
+   review.append(make('h3','Revisión mensual · '+m.year),selector,notes);
+ }
+ window.addEventListener('afterprint',()=>document.body.classList.remove('mvPrint'));
+ function daily(day){
+   currentDay=day;
+   const box=el('paso'),note=el('pasoNota'),input=el('pasoTexto');
+   const key='kaizen.v1.'+day;
+   let saved;
+   try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+   const choices=[];
+   for(const m of list())if(m.year===Number(day.slice(0,4)))m.areas.forEach((a,i)=>{
+     for(const s of a.steps)if(s.text&&s.status!==2)choices.push(m.name+' · '+areaName(a,i)+' — '+s.text);
+   });
+   const step=saved?.step||choices[Math.floor(Date.parse(day)/86400000)%choices.length];
+   box.hidden=note.hidden=!step;
+   box.replaceChildren();
+   if(!step)return;
+   box.append(make('strong','🌱 Mi pequeño paso de hoy'),make('section',step),make('small','¿Qué puedo hacer en cinco minutos para empezar?'));
+   input.value=saved?.text||'';
+   input.oninput=()=>{
+     try{
+       if(input.value)localStorage.setItem(key,JSON.stringify({step,text:input.value}));
+       else localStorage.removeItem(key);
+     }catch{alert('No se pudo guardar la valoración en este navegador.')}
+   };
+ }
+ window.mvDraw=draw;window.mvDay=daily;
+ draw();
 })();
 </script>
 </body></html>
