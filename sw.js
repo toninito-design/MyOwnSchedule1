@@ -1,1 +1,17 @@
-const CACHE='bitacora-shell-v5';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./manifest.webmanifest','./icon.svg'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.mode!=='navigate'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match('./')));});
+const CACHE='bitacora-shell-v6';
+const files=['./','./manifest.webmanifest','./icon.svg','./equilibrio.js','./equilibrio.css',
+ './art/manrope.ttf','./art/7b12.webp','./art/b2a6.webp','./art/405f.webp'];
+self.addEventListener('install',e=>e.waitUntil(
+ caches.open(CACHE).then(c=>c.addAll(files)).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{
+ const url=new URL(e.request.url);
+ if(e.request.method!=='GET'||!url.href.startsWith(self.registration.scope))return;
+ const page=e.request.mode==='navigate';
+ if(!page&&!files.some(f=>new URL(f,self.registration.scope).href===url.href))return;
+ e.respondWith(fetch(e.request).catch(async()=>{
+   const cache=await caches.open(CACHE);
+   return cache.match(page?'./':e.request);
+ }));
+});
