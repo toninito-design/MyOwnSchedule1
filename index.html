@@ -54,8 +54,13 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 #pausa details div{margin-top:8px;max-width:65%}
 @media(max-width:850px){#pausa svg{opacity:.17}#pausa p,#pausa details div{max-width:100%}#pausa h2{width:100%}#pausa .barra{gap:4px}#pausa button,#pausa input{padding:4px}}
 #proposito{display:block;margin-top:12px;font-weight:700;color:#116d68}
-#cierre{margin-top:10px}
-#pausa #cierre summary{background:#f5fcfbeb;border-radius:12px;padding:8px 12px}
+#cierre,#balance{margin-top:10px}
+#motivo{white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0 8px;padding:14px 18px;font:21px/1.5 Georgia,serif;background:#f2faf7;border-left:4px solid #62b9af}
+#leyendaAnual{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;margin-bottom:14px}
+#graficaAnual section{display:grid;grid-template-columns:32px 1fr 22px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
+#graficaAnual span{display:flex;overflow:hidden;border-radius:6px;background:#edf3f5;height:13px}
+#pausa #otroMotivo[hidden]{display:none}
+#pausa #balance summary,#pausa #cierre summary{background:#f5fcfbeb;border-radius:12px;padding:8px 12px}
 .diario{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
 .diario article{background:#fff;border-radius:15px;padding:16px;min-width:0}
 .diario h3{margin:0 0 12px;font-size:16px}
@@ -108,6 +113,26 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 <h3>Mis agradecimientos del mes</h3>
 <section id="recuerdos"></section>
 <button type="button" id="descargaDiario">Descargar todo el diario (.json)</button>
+</article>
+</section>
+</details>
+<details id="balance">
+<summary>Motivos para sonreír y evolución anual</summary>
+<section class="diario">
+<article>
+<h3>Motivos para sonreír</h3>
+<small>A veces viene bien recordar esas pequeñas cosas que un día nos hicieron felices y que, con el paso del tiempo, hemos olvidado.</small>
+<section aria-live="polite">
+<blockquote id="motivo"></blockquote>
+<small id="fechaMotivo"></small>
+</section>
+<button type="button" id="otroMotivo">Recordar otro momento</button>
+</article>
+<article>
+<h3 id="tituloAnual"></h3>
+<small>Proporción de cada estado de ánimo y días registrados por mes. Cambia la fecha de arriba para consultar otro año.</small>
+<section id="leyendaAnual"></section>
+<section id="graficaAnual"></section>
 </article>
 </section>
 </details>
@@ -379,7 +404,61 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
     return Object.keys(localStorage).filter(k => k.startsWith(prefijo + mes))
       .sort().reverse().map(k => k.slice(prefijo.length));
   }
+  const colores = ['#715887','#b76a74','#dfb35b','#62b9af','#126974'];
+  estados.forEach((nombre,i) => {
+    const etiqueta = document.createElement('span');
+    etiqueta.textContent = caras[i]+' '+nombre;
+    etiqueta.style.borderBottom = '4px solid '+colores[i];
+    el('leyendaAnual').append(etiqueta);
+  });
+  let anterior;
+  function balanceAnual(cambiar = false) {
+    if (!el('balance').open) return;
+    const anio = diaActivo.slice(0,4);
+    const meses = Array.from({length:12}, () => estados.map(() => 0));
+    const recuerdos = [];
+    const limite = dateLocal(new Date());
+    for (const dia of historial()) {
+      const dato = leer(dia);
+      if (dia.startsWith(anio+'-') && Number.isInteger(dato.animo)) {
+        meses[Number(dia.slice(5,7))-1][dato.animo]++;
+      }
+      if (dia < limite) dato.gracias.forEach(texto => {
+        if (texto.trim()) recuerdos.push({dia,texto});
+      });
+    }
+    const otros = recuerdos.filter(r => r.texto !== anterior?.texto);
+    const mismo = recuerdos.find(r => r.dia === anterior?.dia && r.texto === anterior.texto);
+    const opciones = otros.length ? otros : recuerdos;
+    anterior = (!cambiar && mismo) || opciones[Math.floor(Math.random()*opciones.length)];
+    el('motivo').textContent = anterior?.texto || 'Cuando guardes un agradecimiento, podrás volver a encontrarlo aquí a partir del día siguiente.';
+    el('fechaMotivo').textContent = anterior ? anterior.dia.split('-').reverse().join('/') : '';
+    el('otroMotivo').hidden = !recuerdos.some(r => r.texto !== anterior.texto);
+    el('tituloAnual').textContent = 'Mi evolución emocional · '+anio;
+    const nombres = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    el('graficaAnual').replaceChildren(...meses.map((mes,i) => {
+      const fila = document.createElement('section');
+      const barra = document.createElement('span');
+      const total = mes.reduce((a,b) => a+b,0);
+      mes.forEach((cantidad,j) => {
+        if (!cantidad) return;
+        const tramo = document.createElement('b');
+        tramo.style.background = colores[j];
+        tramo.style.width = 100*cantidad/total+'%';
+        barra.append(tramo);
+      });
+      const detalle = total ? mes.map((n,j) => estados[j]+' '+n).join(', ') : 'Sin registros';
+      fila.title = nombres[i]+' · '+detalle;
+      fila.setAttribute('role','img');
+      fila.setAttribute('aria-label',fila.title);
+      fila.append(nombres[i],barra,String(total || '—'));
+      return fila;
+    }));
+  }
+  el('balance').ontoggle = () => balanceAnual(true);
+  el('otroMotivo').onclick = () => balanceAnual(true);
   function resumenMes() {
+    balanceAnual();
     const totales = estados.map(() => 0);
     const lista = el('recuerdos');
     lista.replaceChildren();
