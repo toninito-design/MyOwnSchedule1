@@ -43,6 +43,7 @@
  function refresh(){
    window.refreshDiary?.();
    window.mvDay?.(el('pausaFecha').value);
+   window.drawHabits?.();
  }
  function controls(){
    const m=readMeta(),other=m.owner&&m.owner!==user?.id;

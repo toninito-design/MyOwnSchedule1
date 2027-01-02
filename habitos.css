@@ -1,0 +1,75 @@
+body[data-page=habits]{background:#fff8f1;--soft:#ffe3d4}
+body[data-page=habits] .eqHero:before{background:url(art/habitos.webp) 77% 40%/cover}
+body[data-page=habits] .eqHero:after{background:linear-gradient(90deg,#fff8ebf2,transparent 71%)}
+body[data-page=habits] .eqHero h1,#habits h2,.hb h2{color:#0a303b}
+#habits,.hb{color:#102f3c;font-size:15px;overflow-wrap:anywhere;--hot:#b73816}
+.hb{width:min(475px,96vw);max-height:90dvh;border:0;border-radius:20px;padding:22px}
+.hb::backdrop{background:#12253588}
+.hb form{display:grid;gap:12px}
+.hb input:not([type=checkbox]),.hb select,#habits select,#habits input{display:block;width:100%;margin-top:5px;border:1px solid #dbcfc9;border-radius:10px;padding:9px;font:inherit;min-height:44px;background:white;color:inherit}
+.hb input[type=checkbox]{accent-color:var(--hot);display:block;width:21px;height:21px}
+.hb label{font-weight:700;min-width:0}
+#habits select,#habits input{width:auto;max-width:100%}
+#habits button,.hb button,.hbNotice{border:none;background:#fff3ec;color:#973517;padding:10px 14px;border-radius:11px;font:700 14px Manrope;min-height:42px}
+#habits button:hover,.hb button:hover{filter:brightness(.95)}
+#habits .hot,.hb .hot,.hbNotice{background:linear-gradient(135deg,#c74420,#a43010);color:white}
+.hbRow,.hbTabs,.hbIcons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hbIcons{justify-content:start;gap:5px}
+.hbIcons button.on{outline:2px solid #b73816}
+#habits .card{padding:18px;margin:14px 0;box-shadow:0 4px 14px #71381812;border:1px solid #f4e8df}
+#habits .hbRow.card strong{font-size:19px}
+#habits progress{flex:1;min-width:66px;accent-color:#c8421d;height:17px}
+#habits .hbTabs{flex-wrap:nowrap;border-bottom:1px solid #ecdace;margin-bottom:16px}
+#habits .hbTabs button{display:flex;gap:8px;align-items:center;justify-content:center;flex:1;background:none;color:#183541;font-size:16px;border-bottom:4px solid transparent;border-radius:0;padding:13px 3px}
+#habits .hbTabs .on{color:var(--hot);border-color:var(--hot)}
+.hbGrid,.hbMetrics,.hbPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hbPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#habits .hbGrid .card{margin:0;text-align:center;padding:10px 12px 18px;font-size:16px}
+#habits .hbGrid small{display:block;margin:4px auto;font-size:13px}
+#habits .hbGrid .hbRow small{margin:0}
+#habits .hbGrid .hbRow button{background:none}
+#habits .hbGrid h2{font-size:23px;margin:6px 0 0}
+#habits .hbRing,#habits .hbSample{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;width:min(78%,166px);aspect-ratio:1;border-radius:50%;background:white;color:var(--color);font-size:17px}
+#habits .hbRing:before,#habits .hbSample:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--color) var(--pct,100%),#ece9e6 0);mask:radial-gradient(closest-side,transparent 82%,black 84%)}
+#habits .hbRing b{position:absolute;right:4%;bottom:4%;border:3px solid white;color:white;background:#258034;border-radius:50%;width:26%;aspect-ratio:1;display:grid;place-items:center}
+#habits .hbRing strong{color:#163641}
+#habits .hbGrid .hbRing svg,#habits .hbSample svg{width:44%;height:44%}
+#habits .hbRing:active{transform:scale(.94)}
+#habits .hbGrid .hot{margin-top:8px}
+#habits .hbSample{font-size:14px}
+.hbTemplate{display:flex;gap:14px;align-items:center}
+.hbCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+#habits .hbCalendar button{padding:4px;background:#fff6e8}
+#habits .hbCalendar .ok{background:#dcf7de;color:#246435}
+#habits .hbCalendar .off{background:#eee;color:#555}
+#habits .hbCalendar .part{background:#ffe897}
+#habits .hbCalendar .miss{background:#ffcfbf}
+.hbBar{display:grid;grid-template-columns:36% 1fr 54px;gap:10px;align-items:center;padding:6px 0}
+.hbBar i{background:#eee;border-radius:8px}
+.hbBar b{display:block;height:12px;border-radius:8px}
+.hbHeat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;overflow:auto}
+.hbHeat i{aspect-ratio:1;min-width:8px;border-radius:3px;background:#eee}
+.hbNotice{position:fixed;bottom:15px;right:12px;max-width:90vw;z-index:90}
+@media(max-width:1100px){
+#habits .hbTabs button{flex-direction:column;font-size:13px}
+.hbPair{grid-template-columns:100%}
+}
+@media(max-width:680px){
+.hbGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#habits .hbGrid .card,#habits .card{padding:9px 6px;font-size:14px}
+#habits .hbTabs{gap:1px}
+#habits .hbTabs button{font-size:10px;min-width:0;padding:8px 0;flex:auto}
+#habits .hbGrid h2{font-size:17px}
+#habits .hbRing,#habits .hbSample{width:94%;font-size:13px;padding:8px}
+#habits .hbGrid .hbRow{gap:1px}
+#habits .hbGrid .hbRow button{padding:5px}
+#habits .hbGrid .hbRow small{font-size:11px}
+.hbMetrics{gap:4px;font-size:11px}
+#habits .hbMetrics .card{font-size:12px}
+.hbMetrics h2{font-size:16px}
+.hbCalendar{gap:2px}
+#habits .hbCalendar button{font-size:11px;padding:0}
+}
+.hbYear{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:5px;margin:12px 0}
+#habits .hbCalendar button:focus-visible,#habits button:focus-visible,.hb button:focus-visible{outline:3px solid #00686b}
+@media(prefers-reduced-motion:no-preference){.hbRing b{animation:hbCheck .32s ease-out}@keyframes hbCheck{from{transform:scale(.6)}70%{transform:scale(1.15)}}}

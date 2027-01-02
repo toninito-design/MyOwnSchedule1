@@ -40,7 +40,80 @@ input[type=time],input[type=datetime-local]{padding:10px;border:1px solid var(--
 @media(max-width:750px){.meeting-grid,.meeting-row-grid{grid-template-columns:1fr}.meeting-record{grid-template-columns:1fr}.meeting-grid input{min-width:0}}
 @media print{body{background:white!important}#meetingPrint h1,#meetingPrint h2{color:#111!important}#meetingPrint th:first-child{width:6%}}
 @media print{@page{size:A4;margin:15mm}body>*{display:none!important}body main.wrap{display:block!important;margin:0;padding:0;max-width:none}main.wrap>*{display:none!important}main.wrap>#meetingPrint{display:block!important;color:#111;font:11pt/1.5 Arial,sans-serif}#meetingPrint h1{font-size:20pt}#meetingPrint h2{font-size:14pt;margin-top:22px}#meetingPrint table{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0}#meetingPrint th,#meetingPrint td{border:1px solid #bbb;padding:7px;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap}#meetingPrint tr{break-inside:avoid}#meetingPrint thead{display:table-header-group}#meetingPrint .print-notes{white-space:pre-wrap;overflow-wrap:anywhere}#meetingPrint .print-field{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}#meetingPrint h2{break-after:avoid}}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0B3C5D"></head><body><svg hidden style="display:none"><symbol id="i-house" viewBox="0 0 24 24">
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="theme-color" content="#0B3C5D"></head><body><svg hidden style="display:none"><symbol id="i-flame" viewBox="0 0 24 24">
+  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+</symbol><symbol id="i-book-open" viewBox="0 0 24 24">
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</symbol><symbol id="i-droplet" viewBox="0 0 24 24">
+  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+</symbol><symbol id="i-dumbbell" viewBox="0 0 24 24">
+  <path d="M14.4 14.4 9.6 9.6" />
+  <path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z" />
+  <path d="m21.5 21.5-1.4-1.4" />
+  <path d="M3.9 3.9 2.5 2.5" />
+  <path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z" />
+</symbol><symbol id="i-moon" viewBox="0 0 24 24">
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</symbol><symbol id="i-sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</symbol><symbol id="i-apple" viewBox="0 0 24 24">
+  <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+  <path d="M10 2c1 .5 2 2 2 5" />
+</symbol><symbol id="i-bike" viewBox="0 0 24 24">
+  <circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" />
+  <circle cx="15" cy="5" r="1" />
+  <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+</symbol><symbol id="i-music" viewBox="0 0 24 24">
+  <path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" />
+</symbol><symbol id="i-timer" viewBox="0 0 24 24">
+  <line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" />
+</symbol><symbol id="i-plus" viewBox="0 0 24 24">
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</symbol><symbol id="i-play" viewBox="0 0 24 24">
+  <polygon points="6 3 20 12 6 21 6 3" />
+</symbol><symbol id="i-pause" viewBox="0 0 24 24">
+  <rect x="14" y="4" width="4" height="16" rx="1" />
+  <rect x="6" y="4" width="4" height="16" rx="1" />
+</symbol><symbol id="i-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol id="i-leaf" viewBox="0 0 24 24">
+  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+</symbol><symbol id="i-activity" viewBox="0 0 24 24">
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</symbol><symbol id="i-pencil" viewBox="0 0 24 24">
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" />
+</symbol><symbol id="i-calendar-range" viewBox="0 0 24 24">
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M16 2v4" />
+  <path d="M3 10h18" />
+  <path d="M8 2v4" />
+  <path d="M17 14h-6" />
+  <path d="M13 18H7" />
+  <path d="M7 14h.01" />
+  <path d="M17 18h.01" />
+</symbol><symbol id="i-smile" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+  <line x1="9" x2="9.01" y1="9" y2="9" />
+  <line x1="15" x2="15.01" y1="9" y2="9" />
+</symbol><symbol id="i-house" viewBox="0 0 24 24">
   <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
   <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
 </symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24">
@@ -192,7 +265,7 @@ body.mvPrint #mvScroll{overflow:visible}
 <section id="mvReview"></section>
 <dialog id="mvDialog"><form id="mvForm"></form></dialog>
 </section>
-<section class="view" id="home"></section>
+<section class="view" id="habits"></section><section class="view" id="home"></section>
 <section class="view" id="settings"></section>
 <section class="view" id="peace"><aside class="card" id="pausa" aria-labelledby="pausaTitulo">
 <svg viewBox="0 0 520 200" preserveAspectRatio="xMaxYMax slice" width="520" aria-hidden="true">
@@ -210,7 +283,7 @@ body.mvPrint #mvScroll{overflow:visible}
 <button type="button" id="pausaHoy">Hoy</button></div>
 <span id="proposito"></span><p aria-live="polite" id="pausaTexto"></p>
 <details><summary>Un minuto de calma</summary><div id="pausaPractica"></div>
-<div><small>Reflexión original de inspiración budista</small></div></details>
+<button id="habitMeditate" type="button">Registrar práctica en Mis hábitos</button><div><small>Reflexión original de inspiración budista</small></div></details>
 <section id="paso" hidden></section><div><button type="button" onclick="showView('settings')">Sincronización del diario</button> <span id="diaryBadge"></span></div>
 <details id="cierre"><summary>Cierre del día · Ánimo y agradecimientos</summary>
 <section class="diario">
@@ -418,7 +491,7 @@ async function importAnnualFile(event){let file=event.target.files?.[0];if(!file
  }catch(e){el('importStatus').textContent='Error: '+e.message;alert(e.message)}finally{event.target.value=''}}
 function initAnalyticsYears(){let sel=el('analyticsYear'),current=new Date().getFullYear();for(let y=current-5;y<=current+8;y++)sel.append(new Option(String(y),String(y)));sel.value=String(current)}
 initAnalyticsYears();
-function renderSummary(){let now=new Date(),month=now.getMonth(),year=now.getFullYear(),urgent=state.tasks.filter(t=>!t.done&&t.q===1),routines=state.routines.filter(r=>r.months.includes(month)&&!doneRoutine(r,year,month));el('sTotal').textContent=state.tasks.filter(t=>!t.done).length;el('sUrgent').textContent=state.tasks.filter(t=>!t.done&&(t.q===1||t.q===3)).length;el('sDone').textContent=state.tasks.filter(t=>t.done).length;el('sMonth').textContent=routines.length;el('summaryMonthLabel').textContent=MONTHS[month]+' '+year;let a=el('summaryUrgent'),b=el('summaryRoutines');a.replaceChildren();b.replaceChildren();if(!urgent.length)empty(a,'No tienes tareas urgentes e importantes pendientes.');else urgent.forEach(t=>a.append(taskCard(t)));if(!routines.length)empty(b,'Todas las rutinas del mes están realizadas o no hay rutinas programadas.');else routines.forEach(r=>b.append(routineCard(r,year,month,false)))}function render(){window.mvDraw?.();window.dashboard?.();renderTasks();renderAnnual();renderSummary();renderOverview();renderAnalytics();renderDelegated();renderMeetingList();if(activeMeetingId)renderMeetingRows()}function exportData(){let payload={app:'Cuaderno de Bitácora',version:1,exportedAt:new Date().toISOString(),data:state},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Cuaderno_Bitacora_Copia_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}async function importData(e){let f=e.target.files?.[0];if(!f)return;try{let raw=JSON.parse(await f.text()),data=raw.data||raw;if(!Array.isArray(data.tasks)||!Array.isArray(data.routines)||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks))throw Error('Estructura incompatible');if(!confirm(data.meetings===undefined?'La copia reemplazará las tareas, rutinas y su historial. Las reuniones actuales se conservarán porque esta copia no contiene reuniones. ¿Continuar?':'La importación reemplazará todos los datos actuales, incluidas las reuniones. ¿Continuar?'))return;if(data.meetings!==undefined&&!Array.isArray(data.meetings))throw Error('Registro de reuniones incompatible');state={...data,todo:data.todo===undefined?state.todo:data.todo,tasks:data.tasks,routines:data.routines,checks:data.checks,meetings:data.meetings===undefined?(state.meetings||[]):data.meetings};activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;persist();resetTaskForm();resetRoutineForm();render();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: '+err.message)}finally{e.target.value=''}}
+function renderSummary(){let now=new Date(),month=now.getMonth(),year=now.getFullYear(),urgent=state.tasks.filter(t=>!t.done&&t.q===1),routines=state.routines.filter(r=>r.months.includes(month)&&!doneRoutine(r,year,month));el('sTotal').textContent=state.tasks.filter(t=>!t.done).length;el('sUrgent').textContent=state.tasks.filter(t=>!t.done&&(t.q===1||t.q===3)).length;el('sDone').textContent=state.tasks.filter(t=>t.done).length;el('sMonth').textContent=routines.length;el('summaryMonthLabel').textContent=MONTHS[month]+' '+year;let a=el('summaryUrgent'),b=el('summaryRoutines');a.replaceChildren();b.replaceChildren();if(!urgent.length)empty(a,'No tienes tareas urgentes e importantes pendientes.');else urgent.forEach(t=>a.append(taskCard(t)));if(!routines.length)empty(b,'Todas las rutinas del mes están realizadas o no hay rutinas programadas.');else routines.forEach(r=>b.append(routineCard(r,year,month,false)))}function render(){window.mvDraw?.();window.dashboard?.();window.drawHabits?.();renderTasks();renderAnnual();renderSummary();renderOverview();renderAnalytics();renderDelegated();renderMeetingList();if(activeMeetingId)renderMeetingRows()}function exportData(){let payload={app:'Cuaderno de Bitácora',version:1,exportedAt:new Date().toISOString(),data:state},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Cuaderno_Bitacora_Copia_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)}async function importData(e){let f=e.target.files?.[0];if(!f)return;try{let raw=JSON.parse(await f.text()),data=raw.data||raw;if(!Array.isArray(data.tasks)||!Array.isArray(data.routines)||!data.checks||typeof data.checks!=='object'||Array.isArray(data.checks))throw Error('Estructura incompatible');if(!confirm(data.meetings===undefined?'La copia reemplazará las tareas, rutinas y su historial. Las reuniones actuales se conservarán porque esta copia no contiene reuniones. ¿Continuar?':'La importación reemplazará todos los datos actuales, incluidas las reuniones. ¿Continuar?'))return;if(data.meetings!==undefined&&!Array.isArray(data.meetings))throw Error('Registro de reuniones incompatible');state={...data,todo:data.todo===undefined?state.todo:data.todo,tasks:data.tasks,routines:data.routines,checks:data.checks,meetings:data.meetings===undefined?(state.meetings||[]):data.meetings};activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;persist();resetTaskForm();resetRoutineForm();render();alert('Copia importada correctamente.')}catch(err){alert('No se pudo importar: '+err.message)}finally{e.target.value=''}}
 // V7 adds meetings without renaming the original local storage key.
 if(!Array.isArray(state.meetings))state.meetings=[];
 let activeMeetingId=null,pendingAgreement=null,editingSubtask=null;
@@ -464,7 +537,7 @@ E('td-charts').onclick=()=>{stats=true;selected=null;draw();};window.renderTodo=
 <script>
 (()=>{const panel=document.createElement('section');panel.style.cssText='padding:10px 16px;background:#eaf4fa;border-bottom:1px solid #cbd5e1;display:flex;gap:8px;align-items:center;flex-wrap:wrap';panel.innerHTML='<strong>☁ Sincronización</strong><span id="cloudStatus" role="status">Modo local</span><button type="button" class="btn light" id="cloudAccount">Conectar cuenta</button><button type="button" class="btn light" id="cloudRetry" hidden>Sincronizar ahora</button>';document.body.prepend(panel);
 const status=t=>document.getElementById('cloudStatus').textContent=t,account=document.getElementById('cloudAccount'),retry=document.getElementById('cloudRetry');if(!window.supabase){status('Sin conexión al servicio · guardado local');return;}
-const client=window.diaryClient=window.supabase.createClient("https://mgckkzgxpzpusqbrodph.supabase.co","sb_publishable_G5DIYE5nY5U0vDIcLwOQ5w_hfqKLwbd"),metaKey=KEY+'-cloud-meta';let user=null,busy=false,blocked=false,timer,meta={};try{meta=JSON.parse(localStorage.getItem(metaKey))||{}}catch{}const store=()=>localStorage.setItem(metaKey,JSON.stringify(meta));const snapshot=()=>JSON.stringify(state);const empty=()=>!state.mandalas?.length&&!state.tasks.length&&!state.routines.length&&!Object.keys(state.checks).length&&!(state.meetings||[]).length&&!(state.todo?.items||[]).length&&!(state.todo?.lists||[]).some(l=>!['inbox','school','family','personal','ideas'].includes(l.id));function backup(){localStorage.setItem(KEY+'-rescue-'+Date.now(),snapshot());}function apply(row){if(!row.payload||!Array.isArray(row.payload.tasks)||!Array.isArray(row.payload.routines)||!row.payload.checks)throw Error('Formato remoto no válido');backup();state=row.payload;state.meetings||=[];activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;localStorage.setItem(KEY,snapshot());meta={owner:user.id,revision:row.revision,clean:snapshot()};store();render();window.renderTodo?.();}
+const client=window.diaryClient=window.supabase.createClient("https://mgckkzgxpzpusqbrodph.supabase.co","sb_publishable_G5DIYE5nY5U0vDIcLwOQ5w_hfqKLwbd"),metaKey=KEY+'-cloud-meta';let user=null,busy=false,blocked=false,timer,meta={};try{meta=JSON.parse(localStorage.getItem(metaKey))||{}}catch{}const store=()=>localStorage.setItem(metaKey,JSON.stringify(meta));const snapshot=()=>JSON.stringify(state);const empty=()=>!state.habits?.length&&!state.mandalas?.length&&!state.tasks.length&&!state.routines.length&&!Object.keys(state.checks).length&&!(state.meetings||[]).length&&!(state.todo?.items||[]).length&&!(state.todo?.lists||[]).some(l=>!['inbox','school','family','personal','ideas'].includes(l.id));function backup(){localStorage.setItem(KEY+'-rescue-'+Date.now(),snapshot());}function apply(row){if(!row.payload||!Array.isArray(row.payload.tasks)||!Array.isArray(row.payload.routines)||!row.payload.checks)throw Error('Formato remoto no válido');backup();state=row.payload;state.meetings||=[];activeMeetingId=null;el('meetingEditor').hidden=true;el('meetingListPanel').hidden=false;localStorage.setItem(KEY,snapshot());meta={owner:user.id,revision:row.revision,clean:snapshot()};store();render();window.renderTodo?.();}
 async function read(){const {data,error}=await client.from('bitacora_documents').select('revision,payload').eq('user_id',user.id).maybeSingle();if(error)throw error;return data;}
 async function sync(manual=false){if(!user||busy||blocked&&!manual)return;busy=true;try{let row=await read(),local=snapshot(),dirty=local!==meta.clean,owned=meta.owner===user.id;if(!owned){if(meta.owner&&meta.owner!==user.id&&!empty())throw Error('Este navegador contiene datos de otra cuenta. Exporta una copia y usa otro perfil del navegador.');if(row){if(!empty()&&!confirm('Hay datos locales y una copia en la nube. ¿Cargar la copia de la nube? Se conservará una copia local de rescate. Pulsa Cancelar para no sincronizar.')){blocked=true;status('Sincronización pausada · copias distintas');return;}apply(row);}else{if(!empty()&&!confirm('¿Subir los datos actuales de este dispositivo a tu cuenta privada?')){blocked=true;status('Pendiente de autorizar primera copia');return;}meta={owner:user.id,revision:0,clean:null};store();}row=await read();local=snapshot();dirty=local!==meta.clean;}
 if(row&&row.revision!==meta.revision){if(dirty){blocked=true;status('Conflicto · cambios en ambos dispositivos');if(!manual)return;const choice=prompt('Hay cambios locales y remotos. Escribe NUBE para cargar la copia remota o LOCAL para subir la copia de este dispositivo. Se conservará una copia de rescate local. Cancelar mantiene ambas copias.');if(choice==='NUBE'){apply(row);blocked=false;status('Sincronizado');return;}if(choice!=='LOCAL')return;backup();localStorage.setItem(KEY+'-remote-rescue-'+Date.now(),JSON.stringify(row.payload));meta.revision=row.revision;store();}else{if(!manual&&document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;apply(row);blocked=false;status('Sincronizado');return;}}
@@ -801,9 +874,10 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
      }
      finish(()=>{
        s.text=text.value.trim();s.status=s.text?+status.value:0;
+       if(destination==='habit'){showView('habits');window.newHabit({name:s.text,area:m.id+'|'+m.areas.indexOf(a)})}
        if(destination==='task'){newQuadrantTask(2);el('taskTitle').value=s.text}
        if(destination==='routine'){showView('annual');resetRoutineForm();el('routineTitle').value=s.text;el('routineTitle').focus()}
-     },[button('Preparar tarea',()=>send('task')),button('Preparar rutina',()=>send('routine'))]);
+     },[button('Preparar tarea',()=>send('task')),button('Preparar rutina',()=>send('routine')),button('Crear hábito',()=>send('habit'))]);
    }else if(a){
      const icon=field('Icono',a.icon),color=field('Color',a.color,'color');
      finish(()=>Object.assign(a,{title:text.value.trim(),icon:icon.value,color:color.value}));
@@ -930,4 +1004,4 @@ Al final del día quedan muchas cosas sin terminar. Puedes dejar que anochezca.|
 <button type="button" class="btn" id="diaryEnable" disabled>Activar sincronización del diario</button>
 <button type="button" class="btn light" id="diaryRetry" hidden>Sincronizar diario ahora</button>
 <section id="diaryReview"></section></section>
-<script src="diario.js"></script></body></html>
+<script src="diario.js"></script><link rel="stylesheet" href="habitos.css"><script src="habitos.js"></script></body></html>

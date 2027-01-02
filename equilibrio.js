@@ -8,6 +8,7 @@
   delegated:['Tareas delegadas','users','85500c',6],
   meetings:['Reuniones','files','244c78',7],
   mandala:['Mi Mandala Vital','flower-2','842257',2],
+  habits:['Mis hábitos','flame','ae3919',4],
   peace:['Pausa diaria','coffee','355f45',9],
   journal:['Diario emocional','heart','633e82',10],
   summary:['Estadísticas','chart-column','066343',5],
@@ -60,7 +61,8 @@
    matrix:['Nueva tarea',()=>newQuadrantTask(1)],
    meetings:['Nueva reunión',()=>newMeeting()],
    mandala:['Nuevo mandala',()=>el('mvBlank').click()],
-   peace:['Abrir diario emocional',()=>showView('journal')],
+   habits:['Mis hábitos','flame','ae3919',4],
+  peace:['Abrir diario emocional',()=>showView('journal')],
    journal:['Volver a la pausa',()=>showView('peace')],
    delegated:['Delegar tarea',()=>newQuadrantTask(3)]
  };
@@ -77,7 +79,7 @@
    heading.textContent=id==='home'?greeting()+', Toni':label;
    sub.replaceChildren();
    if(actions[id])sub.append(button('＋ '.repeat(['matrix','mandala','meetings'].includes(id)?1:0)+actions[id][0],actions[id][1]));
-   if(id==='home')sub.textContent=dayText();
+   if(id==='home'||id==='habits')sub.textContent=dayText();
    if(id==='home' && el('pausaFecha').value!==dateLocal(new Date()))el('pausaHoy').click();
    if(id==='journal')el('cierre').open=true;
    if(id==='peace')el('cierre').open=false;
