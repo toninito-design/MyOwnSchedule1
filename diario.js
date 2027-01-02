@@ -74,7 +74,7 @@
  async function run(choice){
    if(busy){again=true;return}
    const id=user?.id;
-   if(!client||!id)return;
+   if(!window.authorized||!client||!id)return;
    const m=readMeta();
    if(!m.enabled||m.owner!==id)return;
    busy=true;controls();retry.disabled=true;
@@ -83,7 +83,7 @@
      const table=()=>client.from('bitacora_diary');
      const {data:row,error}=await table().select('revision,entries').eq('user_id',id).maybeSingle();
      if(error)throw error;
-     if(id!==user?.id||!readMeta().enabled)return;
+     if(!window.authorized||id!==user?.id||!readMeta().enabled)return;
      const base=m.base||{}, left=local(), right=row?.entries||{}, merged={};
      if(m.rev&&(!row||row.revision<m.rev))throw Error('Revisión anterior a la esperada');
      for(const k of new Set([...Object.keys(base),...Object.keys(left),...Object.keys(right)])){
@@ -111,13 +111,14 @@
        if(!result.data){again=true;return}
        revision=result.data.revision;
      }
-     if(id!==user?.id||!readMeta().enabled)return;
+     if(!window.authorized||id!==user?.id||!readMeta().enabled)return;
      if(JSON.stringify(local())!==JSON.stringify(left)){again=true;return}
      if((readMeta().rev||0)!==(m.rev||0)){again=true;return}
      const changed=[...keys].filter(k=>merged[k]!==left[k]);
      for(const k of changed)put(k,merged[k]);
      saveMeta({enabled:true,owner:id,base:merged,rev:revision});
      if(changed.length)refresh();
+     window.recordSync?.('diario');
      label.textContent='Diario sincronizado · Revisión '+revision+' · '+new Date().toLocaleTimeString('es');
    }catch(e){
      label.textContent='Diario sin sincronizar. Conserva tus datos locales y vuelve a intentarlo. '+e.message;
@@ -147,7 +148,7 @@
  }
  controls();
  if(!client)return;
- client.auth.onAuthStateChange((event,s)=>{if(event!=='TOKEN_REFRESHED')session(s?.user)});
+ window.diarySession=session;
  const check=()=>{if(!paused&&!document.hidden)run()};
  window.addEventListener('online',check);
  document.addEventListener('visibilitychange',check);

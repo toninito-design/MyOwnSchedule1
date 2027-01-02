@@ -1,0 +1,21 @@
+html[guarded] body>:not(#screenGuard),html[guarded] dialog:not(#screenGuard){visibility:hidden!important}
+html[guarded] body{overflow:hidden}
+html[guarded] dialog:not(#screenGuard)::backdrop{background:transparent}
+#screenGuard::backdrop,#factorDialog::backdrop{background:#102e41}
+#screenGuard,#factorDialog{width:min(430px,94vw);padding:26px;border:0;border-radius:20px;max-height:92dvh;overflow:auto;color:#163542}
+#screenGuard h2,#factorDialog h2{color:#134955}
+#screenGuard input,#factorDialog input{display:block;width:100%;margin:6px 0 16px;padding:12px;border:1px solid #aebfc8;border-radius:10px;font:inherit}
+#screenGuard button,#factorDialog button,#security button{margin:6px 0;white-space:normal}
+#security{margin-top:18px;overflow-wrap:anywhere}
+.safeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.safeGrid article{padding:18px;background:#f2f7fa;border-radius:14px}
+#security select{width:auto}
+#security input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#factorQr{display:block;width:min(100%,240px);margin:auto}
+#factorKey{overflow-wrap:anywhere}
+#accessMessage,#factorError{color:#8f3419}
+#screenGuard [hidden],#security [hidden]{display:none!important}
+#quickLock{margin-top:5px}
+@media print{html[guarded] body{display:none!important}}
+html[data-diary-protected] #diaryReview,html[data-diary-protected] #balance,html[data-diary-protected] #cierre{display:none!important}
+#reviewAccess[hidden]{display:none}
